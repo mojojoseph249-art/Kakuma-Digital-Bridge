@@ -112,7 +112,7 @@ export type Database = {
           {
             foreignKeyName: "payouts_task_id_fkey"
             columns: ["task_id"]
-            isOneToOne: false
+            isOneToOne: true
             referencedRelation: "tasks"
             referencedColumns: ["id"]
           },
@@ -289,9 +289,69 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      verified_talent: {
+        Row: {
+          audio_intro_url: string | null
+          bio: string | null
+          completed_count: number | null
+          created_at: string | null
+          display_name: string | null
+          headline: string | null
+          id: string | null
+          is_available: boolean | null
+          portfolio_url: string | null
+          rate_usd: number | null
+          skill_category: Database["public"]["Enums"]["skill_cat"] | null
+          skills_list: string | null
+          training_hub: Database["public"]["Enums"]["hub"] | null
+          verification_status:
+            | Database["public"]["Enums"]["verif_status"]
+            | null
+        }
+        Insert: {
+          audio_intro_url?: string | null
+          bio?: string | null
+          completed_count?: number | null
+          created_at?: string | null
+          display_name?: string | null
+          headline?: string | null
+          id?: string | null
+          is_available?: boolean | null
+          portfolio_url?: string | null
+          rate_usd?: number | null
+          skill_category?: Database["public"]["Enums"]["skill_cat"] | null
+          skills_list?: string | null
+          training_hub?: Database["public"]["Enums"]["hub"] | null
+          verification_status?:
+            | Database["public"]["Enums"]["verif_status"]
+            | null
+        }
+        Update: {
+          audio_intro_url?: string | null
+          bio?: string | null
+          completed_count?: number | null
+          created_at?: string | null
+          display_name?: string | null
+          headline?: string | null
+          id?: string | null
+          is_available?: boolean | null
+          portfolio_url?: string | null
+          rate_usd?: number | null
+          skill_category?: Database["public"]["Enums"]["skill_cat"] | null
+          skills_list?: string | null
+          training_hub?: Database["public"]["Enums"]["hub"] | null
+          verification_status?:
+            | Database["public"]["Enums"]["verif_status"]
+            | null
+        }
+        Relationships: []
+      }
     }
     Functions: {
+      complete_signup_role: {
+        Args: { _role: Database["public"]["Enums"]["app_role"] }
+        Returns: Database["public"]["Enums"]["app_role"]
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]

@@ -13,20 +13,46 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [tick, setTick] = useState(0);
 
   useEffect(() => {
-    const { data: sub } = supabase.auth.onAuthStateChange((_e, session) => setUser(session?.user ?? null));
-    supabase.auth.getSession().then(({ data }) => { setUser(data.session?.user ?? null); if (!data.session) setReady(true); });
+    const { data: sub } = supabase.auth.onAuthStateChange((_e, session) =>
+      setUser(session?.user ?? null),
+    );
+    supabase.auth.getSession().then(({ data }) => {
+      setUser(data.session?.user ?? null);
+      if (!data.session) setReady(true);
+    });
     return () => sub.subscription.unsubscribe();
   }, []);
 
   useEffect(() => {
-    if (!user) { setRole(null); return; }
-    supabase.from("user_roles").select("role").eq("user_id", user.id).then(({ data }) => {
-      const roles = (data ?? []).map((r) => r.role as Role);
-      setRole(roles.includes("admin") ? "admin" : roles.includes("client") ? "client" : roles[0] ?? "freelancer");
-      setReady(true);
-    });
+    if (!user) {
+      setRole(null);
+      return;
+    }
+    supabase
+      .from("user_roles")
+      .select("role")
+      .eq("user_id", user.id)
+      .then(({ data }) => {
+        const roles = (data ?? []).map((r) => r.role as Role);
+        setRole(
+          roles.includes("admin")
+            ? "admin"
+            : roles.includes("client")
+              ? "client"
+              : (roles[0] ?? null),
+        );
+        setReady(true);
+      })
+      .catch(() => {
+        setRole(null);
+        setReady(true);
+      });
   }, [user, tick]);
 
-  return <Ctx.Provider value={{ user, role, ready, refresh: () => setTick((n) => n + 1) }}>{children}</Ctx.Provider>;
+  return (
+    <Ctx.Provider value={{ user, role, ready, refresh: () => setTick((n) => n + 1) }}>
+      {children}
+    </Ctx.Provider>
+  );
 }
 export const useAuth = () => useContext(Ctx);

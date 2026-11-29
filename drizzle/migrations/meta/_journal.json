@@ -8,6 +8,13 @@
       "when": 1795786354453,
       "tag": "0000_kakuma_core",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795933976052,
+      "tag": "0001_secure_roles_and_core_workflow",
+      "breakpoints": true
     }
   ]
 }
